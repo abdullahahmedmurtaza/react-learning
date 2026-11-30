@@ -1,5 +1,6 @@
 import ChatMessage from "./ChatMessage.jsx";
 import useAutoScroll from "../hooks/useAutoScroll.js";
+import "./ChatMessages.css";
 
 function ChatMessages({ chatMessages }) {
   // using custom hook
@@ -19,7 +20,7 @@ function ChatMessages({ chatMessages }) {
 
   return (
     // props can take any type of value, remember to not run the function and only pass it's reference there, beause otherwise the function will return undefined and it will be saved in the the onClick.
-    <div className="chat-messges-container" ref={chatMessagesRef}>
+    <div className="chat-messages-container" ref={chatMessagesRef}>
       <div className="initial-message">
         {chatMessages.length === 0
           ? "Welcome to the chatbot project! Send a messsage using the textbox below"

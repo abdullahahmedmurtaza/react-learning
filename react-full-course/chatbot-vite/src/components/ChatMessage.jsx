@@ -1,5 +1,6 @@
 import userImg from "../assets/user.png";
 import robotImg from "../assets/robot.png";
+import "./ChatMessage.css";
 function ChatMessage({ message, sender }) {
   // In most react apps, props are directly destructured in the parentheses.
 

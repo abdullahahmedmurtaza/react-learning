@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Chatbot } from "supersimpledev";
 import loadingSpinner from "../assets/loading-spinner.gif";
+import "./ChatInput.css";
 
 function ChatInput({ chatMessages, setChatMessages }) {
   const [textboxValue, setTextboxValue] = useState("");

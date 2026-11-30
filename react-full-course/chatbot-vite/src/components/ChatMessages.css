@@ -1,0 +1,14 @@
+.chat-messages-container {
+  flex-grow: 1;
+  margin-top: 20px;
+  overflow: scroll;
+  scrollbar-width: none;
+}
+.initial-message {
+  opacity: 0.5;
+  text-align: center;
+}
+.loading-gif {
+  height: 40px;
+  margin: -15px;
+}
