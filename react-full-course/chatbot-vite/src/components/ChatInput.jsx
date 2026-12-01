@@ -45,6 +45,10 @@ function ChatInput({ chatMessages, setChatMessages }) {
     // console.log(response);
     setIsLoading(false);
   }
+  function clearMessages(){
+    localStorage.removeItem('messages');
+    setChatMessages([]);
+  }
 
   // onChange is an event that runs a function when we change something in the input textbox
   return (
@@ -59,6 +63,9 @@ function ChatInput({ chatMessages, setChatMessages }) {
       />
       <button className="send-button" onClick={sendMessage}>
         Send
+      </button>
+      <button className="clear-button" onClick={clearMessages}>
+        Clear
       </button>
     </div>
   );
