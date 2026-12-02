@@ -1,6 +1,9 @@
+import './OrdersPage.css'
+import Header from '../components/Header'
 function OrdersPage() {
   return (
     <>
+      <Header />
       <div className="orders-page">
         <div className="page-title">Your Orders</div>
 

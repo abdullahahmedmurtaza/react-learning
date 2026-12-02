@@ -1,10 +1,13 @@
 import './App.css';
+import HomePage from './pages/HomePage';
 import {Routes, Route} from 'react-router';
 function App() {
-  <Routes>
-    <Route index element=""/>
-    <Route element=""/>
-  </Routes>
+  return (
+    <>
+    <HomePage />
+    
+    </>
+  )
   }
 
-export default App
+export default App;
