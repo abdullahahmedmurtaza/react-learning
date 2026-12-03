@@ -4,6 +4,8 @@ import { Link } from "react-router";
 function TrackingPage() {
   return (
     <>
+      <title>Tracking Page</title>
+      <link rel="icon" href="/images/tracking-favicon.png" type="image/x-icon" />
       <Header />
       <div className="tracking-page">
         <div className="order-tracking">

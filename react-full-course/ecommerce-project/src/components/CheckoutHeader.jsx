@@ -14,7 +14,7 @@ function CheckoutHeader() {
 
           <div className="checkout-header-middle-section">
             Checkout (
-            <NavLink className="return-to-home-NavLink" to="/">
+            <NavLink className="return-to-home-link" to="/">
               3 items
             </NavLink>
             )

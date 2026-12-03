@@ -3,6 +3,7 @@ import Header from '../../components/Header';
 function HomePage() {
   return (
     <>
+      <link rel="icon" href="/images/home-favicon.png" type="image/x-icon"></link>
       <Header />
       <div className="home-page">
         <div className="products-grid">

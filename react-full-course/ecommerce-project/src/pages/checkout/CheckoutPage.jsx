@@ -3,6 +3,7 @@ import './CheckoutPage.css';
 function CheckoutPage() {
   return (
     <>
+      <link rel="icon" href="/images/cart-favicon.png" type="image/x-icon"></link>
       <title>Checkout</title>
       <CheckoutHeader/>
       <div className="checkout-page">
