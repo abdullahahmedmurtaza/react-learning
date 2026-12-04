@@ -4,11 +4,11 @@ import checkmarkImg from "../../assets/images/icons/checkmark.png";
 // import { products } from "../../../starting-code/data/products.js";
 import axios from "axios";
 import { useEffect, useState } from "react";
-function HomePage() {
+function HomePage({ cart }) {
 
   // Save the products data in an state
   const [products, setProducts] = useState([]);
-  const [cart, setCart] = useState([]);
+  
 
   // load all the products only once when the page loads --> put it inside useEffect.
   useEffect(()=>{
@@ -24,10 +24,7 @@ function HomePage() {
     // console.log(response.data);
     setProducts(response.data);
   });
-  // fetching the cart
-  axios.get('/api/cart-items').then((response)=>{
-    setCart(response.data);
-  });
+
   },[]);
   return (
     <>
