@@ -5,6 +5,7 @@ import logoWhite from '../assets/images/logo-white.png';
 import mobileLogoWhite from '../assets/images/mobile-logo-white.png';
 import cartIconImg from '../assets/images/icons/cart-icon.png';
 import searchIcon from '../assets/images/icons/search-icon.png';
+
 function Header() {
   return (
     <>
