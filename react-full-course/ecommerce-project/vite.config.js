@@ -4,4 +4,12 @@ import { defineConfig } from 'vite'
 // https://vite.dev/config/
 export default defineConfig({
   plugins: [react()],
+  server: {
+    'api' : {
+      target : 'http:localhost:3000',
+    },
+    'images' : {
+      target : 'http:localhost:3000',
+    }
+  }
 })

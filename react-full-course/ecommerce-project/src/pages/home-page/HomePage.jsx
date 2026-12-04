@@ -20,12 +20,12 @@ function HomePage() {
 
 
   // axios is a cleaner way to make requests to the backend.
-  axios.get('http://localhost:3000/api/products').then((response)=>{
+  axios.get('/api/products').then((response)=>{
     // console.log(response.data);
     setProducts(response.data);
   });
   // fetching the cart
-  axios.get('https://localhost:3000/api/cart-items').then((response)=>{
+  axios.get('/api/cart-items').then((response)=>{
     setCart(response.data);
   });
   },[]);
