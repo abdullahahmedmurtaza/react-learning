@@ -1,10 +1,18 @@
 import "./HomePage.css";
 import Header from "../../components/Header";
 import checkmarkImg from "../../assets/images/icons/checkmark.png";
-import { products } from "../../../starting-code/data/products.js";
+// import { products } from "../../../starting-code/data/products.js";
 import axios from "axios";
+import { useEffect, useState } from "react";
 function HomePage() {
-  // fetch('http://localhost:3000/api/products').then((response)=>{
+
+  // Save the products data in an state
+  const [products, setProducts] = useState([]);
+
+
+  // load all the products only once when the page loads --> put it inside useEffect.
+  useEffect(()=>{
+    // fetch('http://localhost:3000/api/products').then((response)=>{
   //   return response.json();
   // }).then((data)=>{
   //     console.log(data);
@@ -13,8 +21,10 @@ function HomePage() {
 
   // axios is a cleaner way to make requests to the backend.
   axios.get('http://localhost:3000/api/products').then((response)=>{
-    console.log(response.data);
+    // console.log(response.data);
+    setProducts(response.data);
   });
+  },[]);
   return (
     <>
       <link
