@@ -8,7 +8,7 @@ function HomePage() {
 
   // Save the products data in an state
   const [products, setProducts] = useState([]);
-
+  const [cart, setCart] = useState([]);
 
   // load all the products only once when the page loads --> put it inside useEffect.
   useEffect(()=>{
@@ -24,6 +24,10 @@ function HomePage() {
     // console.log(response.data);
     setProducts(response.data);
   });
+  // fetching the cart
+  axios.get('https://localhost:3000/api/cart-items').then((response)=>{
+    setCart(response.data);
+  });
   },[]);
   return (
     <>
@@ -32,7 +36,7 @@ function HomePage() {
         href="/images/home-favicon.png"
         type="image/x-icon"
       ></link>
-      <Header />
+      <Header cart={cart}/>
       <div className="home-page">
         <div className="products-grid">
           {products.map((product) => {
