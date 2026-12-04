@@ -4,6 +4,7 @@ import checkmarkImg from "../../assets/images/icons/checkmark.png";
 // import { products } from "../../../starting-code/data/products.js";
 import axios from "axios";
 import { useEffect, useState } from "react";
+import { convertCurrency } from "../../convertCurrency";
 function HomePage({ cart }) {
 
   // Save the products data in an state
@@ -56,7 +57,7 @@ function HomePage({ cart }) {
                 </div>
 
                 <div className="product-price">
-                  {(product.priceCents / 100).toFixed(2)}
+                  {convertCurrency(product.priceCents)}
                 </div>
 
                 <div className="product-quantity-container">
