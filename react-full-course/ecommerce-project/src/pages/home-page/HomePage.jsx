@@ -9,19 +9,21 @@ function HomePage({ cart }) {
   const [products, setProducts] = useState([]);
 
   // load all the products only once when the page loads --> put it inside useEffect.
-  useEffect(() => {
-    // fetch('http://localhost:3000/api/products').then((response)=>{
-    //   return response.json();
-    // }).then((data)=>{
-    //     console.log(data);
-    //   });
+  (useEffect(() => {
+    async function getHomeData() {
+      // fetch('http://localhost:3000/api/products').then((response)=>{
+      //   return response.json();
+      // }).then((data)=>{
+      //     console.log(data);
+      //   });
 
-    // axios is a cleaner way to make requests to the backend.
-    axios.get("/api/products").then((response) => {
-      // console.log(response.data);
+      // axios is a cleaner way to make requests to the backend.
+      const response = await axios.get("/api/products");
       setProducts(response.data);
-    });
-  }, []);
+    }
+    getHomeData();
+  }),
+    []);
   return (
     <>
       <link

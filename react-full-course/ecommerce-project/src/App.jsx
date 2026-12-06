@@ -11,9 +11,10 @@ function App() {
   const [cart, setCart] = useState([]);
   useEffect(()=>{
       // fetching the cart
-  axios.get('/api/cart-items?expand=product').then((response)=>{
-    setCart(response.data);
-  });
+      async function fetchCartData() {
+          const response = await axios.get('/api/cart-items?expand=product');
+    setCart(response.data);}
+    fetchCartData();
   },[]);
   return (
     <>
