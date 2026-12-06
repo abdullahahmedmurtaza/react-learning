@@ -13,9 +13,9 @@ function CheckoutPage({ cart }) {
       .then((response) => {
         setDeliveryOptions(response.data);
       });
-    axios.get('/api/payment-summary').then((response)=>{
+    axios.get("/api/payment-summary").then((response) => {
       setPaymentSummary(response.data);
-    })
+    });
   }, []);
   return (
     <>
@@ -30,34 +30,51 @@ function CheckoutPage({ cart }) {
         <div className="page-title">Review your order</div>
 
         <div className="checkout-grid">
-
-          <OrderSummary cart={cart} deliveryOptions={deliveryOptions}/>
+          <OrderSummary cart={cart} deliveryOptions={deliveryOptions} />
           <div className="payment-summary">
             <div className="payment-summary-title">Payment Summary</div>
 
             <div className="payment-summary-row">
               <div>Items ({paymentSummary && paymentSummary.totalItems}):</div>
-              <div className="payment-summary-money">{convertCurrency(paymentSummary && paymentSummary.productCostCents)}</div>
+              <div className="payment-summary-money">
+                {convertCurrency(
+                  paymentSummary && paymentSummary.productCostCents,
+                )}
+              </div>
             </div>
 
             <div className="payment-summary-row">
               <div>Shipping &amp; handling:</div>
-              <div className="payment-summary-money">{convertCurrency(paymentSummary && paymentSummary.shippingCostCents)}</div>
+              <div className="payment-summary-money">
+                {convertCurrency(
+                  paymentSummary && paymentSummary.shippingCostCents,
+                )}
+              </div>
             </div>
 
             <div className="payment-summary-row subtotal-row">
               <div>Total before tax:</div>
-              <div className="payment-summary-money">{convertCurrency(paymentSummary && paymentSummary.totalCostBeforeTaxCents)}</div>
+              <div className="payment-summary-money">
+                {convertCurrency(
+                  paymentSummary && paymentSummary.totalCostBeforeTaxCents,
+                )}
+              </div>
             </div>
 
             <div className="payment-summary-row">
               <div>Estimated tax (10%):</div>
-              <div className="payment-summary-money">{convertCurrency(paymentSummary && paymentSummary.taxCents)}</div>
+              <div className="payment-summary-money">
+                {convertCurrency(paymentSummary && paymentSummary.taxCents)}
+              </div>
             </div>
 
             <div className="payment-summary-row total-row">
               <div>Order total:</div>
-              <div className="payment-summary-money">{convertCurrency(paymentSummary && paymentSummary.totalCostCents)}</div>
+              <div className="payment-summary-money">
+                {convertCurrency(
+                  paymentSummary && paymentSummary.totalCostCents,
+                )}
+              </div>
             </div>
 
             <button className="place-order-button button-primary">
