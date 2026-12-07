@@ -22,7 +22,9 @@ function App() {
       <Route index element={<HomePage cart={ cart } />}/>
       <Route path='/checkout' element={<CheckoutPage cart={ cart } />}/>
       <Route path='/orders' element={<OrdersPage cart = {cart}/>}/>
-      <Route path='/tracking' element={<TrackingPage />}/>
+      {/* int the url the thing starting with : --> URL parameters
+      They are used to save information directly in the URL. */}
+      <Route path='/tracking/:orderId/:productId' element={<TrackingPage />}/>
       <Route path='*' element={<ErrorPage />}/>
     </Routes>
     </>

@@ -1,7 +1,11 @@
+// To extract the URL params we can use the hook useParams from react-router.
 import Header from "../../components/Header";
 import './TrackingPage.css'
-import { Link } from "react-router";
+import { Link, useParams } from "react-router";
 function TrackingPage() {
+  const {orderId, productId} = useParams();
+  console.log(orderId);
+  console.log(productId);
   return (
     <>
       <title>Tracking Page</title>
