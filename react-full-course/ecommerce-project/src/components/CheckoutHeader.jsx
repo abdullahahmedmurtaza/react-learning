@@ -3,7 +3,11 @@ import { NavLink } from 'react-router';
 import logoImg from '../assets/images/logo.png';
 import mobileLogo from '../assets/images/mobile-logo.png';
 import checkoutLockIcon from '../assets/images/icons/checkout-lock-icon.png';
-function CheckoutHeader() {
+function CheckoutHeader({cart}) {
+    let totalQuantity = 0;
+    cart && cart.forEach((cartItem)=>{
+      totalQuantity += cartItem.quantity;
+    });
   return (
     <>
       <div className="checkout-header">
@@ -18,7 +22,7 @@ function CheckoutHeader() {
           <div className="checkout-header-middle-section">
             Checkout (
             <NavLink className="return-to-home-link" to="/">
-              3 items
+              {totalQuantity}
             </NavLink>
             )
           </div>
