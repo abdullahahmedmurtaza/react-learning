@@ -9,9 +9,11 @@ import dayjs from "dayjs";
 function OrdersPage({ cart }) {
   const [orders, setOrders] = useState(null);
   useEffect(() => {
-    axios.get("/api/orders?expand=products").then((response) => {
+    async function getOrders(){
+      const response = await axios.get("/api/orders?expand=products")
       setOrders(response.data);
-    });
+    }
+    getOrders();
   }, []);
   return (
     <>
