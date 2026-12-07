@@ -1,18 +1,15 @@
 import DeliveryOptions from "./DeliveryOptions";
-import dayjs from "dayjs";
 import CartItemDetails from "./CartItemDetails";
 import DeliveryDate from "./DeliveryDate";
+import findSelectedDeliveryOption from "../../findSelectedDeliveryOption";
 function OrderSummary({ deliveryOptions, cart }) {
   return (
     <>
       <div className="order-summary">
         {deliveryOptions.length > 0 &&
           cart.map((cartItem) => {
-            const selectedDeliveryOption = deliveryOptions.find(
-              (deliveryOption) => {
-                return deliveryOption.id === cartItem.deliveryOptionId;
-              },
-            );
+            // find selected delivery option method.
+            const selectedDeliveryOption = findSelectedDeliveryOption(deliveryOptions,cartItem);
             return (
               <div key={cartItem.productId} className="cart-item-container">
                 {/* DELIVERY DATE */}
