@@ -1,15 +1,39 @@
 // To extract the URL params we can use the hook useParams from react-router.
 import Header from "../../components/Header";
-import './TrackingPage.css'
+import "./TrackingPage.css";
 import { Link, useParams } from "react-router";
+import { useEffect,useState } from "react";
+import axios from "axios";
+import dayjs from "dayjs";
 function TrackingPage() {
-  const {orderId, productId} = useParams();
+  const { orderId, productId } = useParams();
   console.log(orderId);
   console.log(productId);
+  const [order, setOrder] = useState(null);
+  useEffect(() => {
+    async function fetchTrackingData() {
+      const response = await axios.get(`/api/orders/${orderId}expand=products`);
+      setOrder(response.data);
+    }
+    fetchTrackingData();
+  }, [orderId]);
+
+  if (!order) {
+    return null;
+  }
+
+  const orderProduct = order.products.find((orderProduct) => {
+    return orderProduct.productId === productId;
+  });
+
   return (
     <>
       <title>Tracking Page</title>
-      <link rel="icon" href="/images/tracking-favicon.png" type="image/x-icon" />
+      <link
+        rel="icon"
+        href="/images/tracking-favicon.png"
+        type="image/x-icon"
+      />
       <Header />
       <div className="tracking-page">
         <div className="order-tracking">
@@ -17,7 +41,7 @@ function TrackingPage() {
             View all orders
           </Link>
 
-          <div className="delivery-date">Arriving on Monday, June 13</div>
+          <div className="delivery-date">Arriving on Monday, {dayjs()}</div>
 
           <div className="product-info">
             Black and Gray Athletic Cotton Socks - 6 Pairs
