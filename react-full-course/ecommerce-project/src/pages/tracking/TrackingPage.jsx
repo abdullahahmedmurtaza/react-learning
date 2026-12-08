@@ -29,6 +29,16 @@ function TrackingPage() {
     return orderProduct.productId === productId;
   });
 
+
+  // Calculation of the progress
+  
+  const totalDeliveryTimeMs = orderProduct.estimatedDeliveryTimeMs-order.orderTimeMs;
+  console.log(totalDeliveryTimeMs);
+  const timePassedMs = dayjs().valueOf-order.orderTimeMs;
+  console.log(timePassedMs);
+
+
+
   return (
     <>
       <title>Tracking Page</title>
