@@ -25,7 +25,7 @@ function App() {
       {/* int the url the thing starting with : --> URL parameters
       They are used to save information directly in the URL. */}
       <Route path='/tracking/:orderId/:productId' element={<TrackingPage />}/>
-      <Route path='*' element={<ErrorPage />}/>
+      <Route path='*' element={<ErrorPage cart = {cart}/>}/>
     </Routes>
     </>
   )
