@@ -31,16 +31,31 @@ function TrackingPage() {
 
 
   // Calculation of the progress
+
+  // console.log(orderProduct.estimatedDeliveryTimeMs);
+  // console.log(order.orderTimeMs);
   
-  const totalDeliveryTimeMs = orderProduct.estimatedDeliveryTimeMs-order.orderTimeMs;
-  console.log(totalDeliveryTimeMs);
+  const totalDeliveryTimeMs = orderProduct.estimatedDeliveryTimeMs - order.orderTimeMs;
+  // console.log(totalDeliveryTimeMs);
   const timePassedMs = dayjs().valueOf(order.orderTimeMs);
   // const timePassedMs = totalDeliveryTimeMs * 0.3;
-  console.log(timePassedMs);
+  // console.log(timePassedMs);
 
   function calculateDeliveryPercent(){
     const deliveryPercent = (timePassedMs / totalDeliveryTimeMs) * 100;
+    // console.log(deliveryPercent);
     return  deliveryPercent > 100? 100 : deliveryPercent;
+  }
+
+  let isPreparing;
+  let isShipped;
+  let isDelivered;
+  if(calculateDeliveryPercent()<33){
+      isPreparing = calculateDeliveryPercent();
+  }else if(calculateDeliveryPercent()>=33 && calculateDeliveryPercent()<100){
+    isShipped = calculateDeliveryPercent();
+  }else if(calculateDeliveryPercent() === 100){
+    isDelivered = calculateDeliveryPercent();
   }
 
 
@@ -60,7 +75,7 @@ function TrackingPage() {
             View all orders
           </Link>
 
-          <div className="delivery-date">{dayjs(orderProduct.estimatedDeliveryTimeMs).format('dddd, MMMM D')}</div>
+          <div className="delivery-date">{calculateDeliveryPercent()>=100?`Delivered on` : `Arriving on`} : {dayjs(orderProduct.estimatedDeliveryTimeMs).format('dddd, MMMM D')}</div>
 
           <div className="product-info">
             {orderProduct.product.name}
@@ -74,9 +89,9 @@ function TrackingPage() {
           />
 
           <div className="progress-labels-container">
-            <div className="progress-label">Preparing</div>
-            <div className="progress-label current-status">Shipped</div>
-            <div className="progress-label">Delivered</div>
+            <div className={`progress-label ${isPreparing && 'current-status'}`}>Preparing</div>
+            <div className={`progress-label ${isShipped && 'current-status'}`}>Shipped</div>
+            <div className={`progress-label ${isDelivered && 'current-status'}`}>Delivered</div>
           </div>
 
           <div className="progress-bar-container">
