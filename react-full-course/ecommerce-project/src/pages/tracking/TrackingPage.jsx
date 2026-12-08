@@ -41,17 +41,17 @@ function TrackingPage() {
             View all orders
           </Link>
 
-          <div className="delivery-date">Arriving on Monday, {dayjs()}</div>
+          <div className="delivery-date">{dayjs(orderProduct.estimatedDeliveryTimeMs).format('dddd, MMMM D')}</div>
 
           <div className="product-info">
-            Black and Gray Athletic Cotton Socks - 6 Pairs
+            {orderProduct.product.name}
           </div>
 
-          <div className="product-info">Quantity: 1</div>
+          <div className="product-info">Quantity: {orderProduct.product.quantity}</div>
 
           <img
             className="product-image"
-            src="images/products/athletic-cotton-socks-6-pairs.jpg"
+            src={orderProduct.product.image}
           />
 
           <div className="progress-labels-container">
