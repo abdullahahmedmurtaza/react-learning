@@ -7,12 +7,15 @@ import axios from "axios";
 import dayjs from "dayjs";
 function TrackingPage() {
   const { orderId, productId } = useParams();
-  console.log(orderId);
-  console.log(productId);
+
+  // checking after extracting from the params.
+
+  // console.log(orderId);
+  // console.log(productId);
   const [order, setOrder] = useState(null);
   useEffect(() => {
     async function fetchTrackingData() {
-      const response = await axios.get(`/api/orders/${orderId}expand=products`);
+      const response = await axios.get(`/api/orders/${orderId}?expand=products`);
       setOrder(response.data);
     }
     fetchTrackingData();
