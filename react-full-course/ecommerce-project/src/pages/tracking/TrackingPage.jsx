@@ -34,8 +34,14 @@ function TrackingPage() {
   
   const totalDeliveryTimeMs = orderProduct.estimatedDeliveryTimeMs-order.orderTimeMs;
   console.log(totalDeliveryTimeMs);
-  const timePassedMs = dayjs().valueOf-order.orderTimeMs;
+  const timePassedMs = dayjs().valueOf(order.orderTimeMs);
+  // const timePassedMs = totalDeliveryTimeMs * 0.3;
   console.log(timePassedMs);
+
+  function calculateDeliveryPercent(){
+    const deliveryPercent = (timePassedMs / totalDeliveryTimeMs) * 100;
+    return  deliveryPercent > 100? 100 : deliveryPercent;
+  }
 
 
 
@@ -74,7 +80,7 @@ function TrackingPage() {
           </div>
 
           <div className="progress-bar-container">
-            <div className="progress-bar"></div>
+            <div className="progress-bar" style={{width:`${calculateDeliveryPercent()}%`}}></div>
           </div>
         </div>
       </div>
