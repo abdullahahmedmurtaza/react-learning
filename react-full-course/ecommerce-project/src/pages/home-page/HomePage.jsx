@@ -4,7 +4,7 @@ import Header from "../../components/Header";
 import axios from "axios";
 import { useEffect, useState } from "react";
 import ProductsGrid from "./ProductsGrid";
-function HomePage({ cart }) {
+function HomePage({ cart,loadCart }) {
   // Save the products data in an state
   const [products, setProducts] = useState([]);
 
@@ -33,7 +33,7 @@ function HomePage({ cart }) {
       ></link>
       <Header cart={cart} />
       <div className="home-page">
-        <ProductsGrid products={products} />
+        <ProductsGrid products={products} loadCart={loadCart} />
       </div>
     </>
   );
