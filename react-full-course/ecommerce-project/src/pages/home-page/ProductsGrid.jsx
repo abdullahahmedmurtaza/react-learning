@@ -50,12 +50,12 @@ function ProductsGrid({ products, loadCart }) {
                 Added
               </div>
 
-              <button className="add-to-cart-button button-primary" onClick={()=>{
+              <button className="add-to-cart-button button-primary" onClick={async ()=>{
                 axios.post('/api/cart-items',{
                   productId: product.id,
                   quantity:1,
                 });
-                loadCart();
+                await loadCart();
               }}>
                 Add to Cart
               </button>

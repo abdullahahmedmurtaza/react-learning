@@ -15,9 +15,10 @@ const loadCart = async () => {
     setCart(response.data);
   }
   useEffect(() => {
-    async ()=>{
+    const loadCartuseEffect = async()=>{
         loadCart();
     }
+    loadCartuseEffect();
   }, []);
   return (
     <>
