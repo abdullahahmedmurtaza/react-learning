@@ -1,7 +1,7 @@
 import { convertCurrency } from "../../convertCurrency";
 import checkmarkImg from "../../assets/images/icons/checkmark.png";
 import axios from 'axios';
-function ProductsGrid({ products }) {
+function ProductsGrid({ products, loadCart }) {
   return (
     <>
       <div className="products-grid">
@@ -55,6 +55,7 @@ function ProductsGrid({ products }) {
                   productId: product.id,
                   quantity:1,
                 });
+                loadCart();
               }}>
                 Add to Cart
               </button>
