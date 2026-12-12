@@ -1,6 +1,6 @@
 import Product from "./Product";
 
-function ProductsGrid({ products, loadCart }) {
+function ProductsGrid({ products, loadCart, addToCart }) {
   return (
     <>
       <div className="products-grid">
@@ -8,7 +8,7 @@ function ProductsGrid({ products, loadCart }) {
 
           return (
             // PRODUCT
-            <Product key={product.id} product={product} loadCart={loadCart} />
+            <Product key={product.id} product={product} loadCart={loadCart} addToCart={addToCart}/>
           );
         })}
       </div>

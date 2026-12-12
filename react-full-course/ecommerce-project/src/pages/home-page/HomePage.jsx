@@ -4,7 +4,7 @@ import Header from "../../components/Header";
 import axios from "axios";
 import { useEffect, useState } from "react";
 import ProductsGrid from "./ProductsGrid";
-function HomePage({ cart,loadCart }) {
+function HomePage({ cart,loadCart}) {
   // Save the products data in an state
   const [products, setProducts] = useState([]);
 

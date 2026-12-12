@@ -1,6 +1,6 @@
 import OrderDetailsGrid from "./OrderDetailsGrid";
 import OrderHeader from "./OrderHeader";
-function OrdersGrid({orders}) {
+function OrdersGrid({orders, loadCart}) {
   return (
     <>
       <div className="orders-grid">
@@ -12,7 +12,7 @@ function OrdersGrid({orders}) {
                 <OrderHeader order={order}/>
 
                 {/* ORDER DETAILS GRID */}
-                <OrderDetailsGrid order={order}/>
+                <OrderDetailsGrid order={order} loadCart={loadCart}/>
               </div>
             );
           })}

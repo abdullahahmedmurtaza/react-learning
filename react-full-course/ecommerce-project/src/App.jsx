@@ -10,22 +10,28 @@ import axios from "axios";
 function App() {
   const [cart, setCart] = useState([]);
   // fetching the cart
-const loadCart = async () => {
+  const loadCart = async () => {
     const response = await axios.get("/api/cart-items?expand=product");
     setCart(response.data);
-  }
+  };
   useEffect(() => {
-    const loadCartuseEffect = async()=>{
-        loadCart();
-    }
+    const loadCartuseEffect = async () => {
+      loadCart();
+    };
     loadCartuseEffect();
   }, []);
   return (
     <>
       <Routes>
         <Route index element={<HomePage cart={cart} loadCart={loadCart} />} />
-        <Route path="/checkout" element={<CheckoutPage cart={cart} loadCart={loadCart} />} />
-        <Route path="/orders" element={<OrdersPage cart={cart} />} />
+        <Route
+          path="/checkout"
+          element={<CheckoutPage cart={cart} loadCart={loadCart} />}
+        />
+        <Route
+          path="/orders"
+          element={<OrdersPage cart={cart} loadCart={loadCart} />}
+        />
         {/* int the url the thing starting with : --> URL parameters
       They are used to save information directly in the URL. */}
         <Route
