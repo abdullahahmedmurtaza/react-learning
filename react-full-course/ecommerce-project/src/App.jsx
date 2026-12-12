@@ -7,6 +7,9 @@ import ErrorPage from "./pages/error/ErrorPage";
 import { Routes, Route } from "react-router";
 import { useState, useEffect } from "react";
 import axios from "axios";
+// Resetting using the backend.
+window.axios = axios;
+
 function App() {
   const [cart, setCart] = useState([]);
   // fetching the cart
