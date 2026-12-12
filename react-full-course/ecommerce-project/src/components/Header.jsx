@@ -1,15 +1,19 @@
-import './Header.css';
+import "./Header.css";
 // <a> elements reload the page by default which makes sense when using vanilla HTML, CSS, JS, but when using react we can simply use JS to switch between pages.
-import { NavLink } from 'react-router';
-import logoWhite from '../assets/images/logo-white.png';
-import mobileLogoWhite from '../assets/images/mobile-logo-white.png';
-import cartIconImg from '../assets/images/icons/cart-icon.png';
-import searchIcon from '../assets/images/icons/search-icon.png';
-import { useState } from 'react';
-function Header({cart}) {
-    const [searchBarValue, setSearchBarValue] = useState();
-    let totalQuantity = 0;
-    cart && cart.forEach((cartItem)=>{
+import { NavLink, useNavigate, useSearchParams } from "react-router";
+import logoWhite from "../assets/images/logo-white.png";
+import mobileLogoWhite from "../assets/images/mobile-logo-white.png";
+import cartIconImg from "../assets/images/icons/cart-icon.png";
+import searchIcon from "../assets/images/icons/search-icon.png";
+import { useState } from "react";
+function Header({ cart }) {
+  const [searchParams] = useSearchParams();
+  const search = searchParams.get("search");
+  const navigate = useNavigate();
+  const [searchBarValue, setSearchBarValue] = useState(search || "");
+  let totalQuantity = 0;
+  cart &&
+    cart.forEach((cartItem) => {
       totalQuantity += cartItem.quantity;
     });
   return (
@@ -23,16 +27,29 @@ function Header({cart}) {
         </div>
 
         <div className="middle-section">
-          <input className="search-bar" type="text" placeholder="Search" value={searchBarValue} onChange={(event)=>{
-            setSearchBarValue(event.target.value);
-          }} onKeyDown={(event)=>{
-            if(event.key === 'Enter')
-              console.log(searchBarValue);
-          }}/>
+          <input
+            className="search-bar"
+            type="text"
+            placeholder="Search"
+            value={searchBarValue}
+            onChange={(event) => {
+              setSearchBarValue(event.target.value);
+            }}
+            onKeyDown={(event) => {
+              if (event.key === "Enter") {
+                // console.log(searchBarValue);
+                navigate(`/?search=${searchBarValue}`);
+              }
+            }}
+          />
 
-          <button className="search-button" onClick={()=>{
-            console.log(searchBarValue);
-          }}>
+          <button
+            className="search-button"
+            onClick={() => {
+              // console.log(searchBarValue);
+              navigate(`/?search=${searchBarValue}`);
+            }}
+          >
             <img className="search-icon" src={searchIcon} />
           </button>
         </div>

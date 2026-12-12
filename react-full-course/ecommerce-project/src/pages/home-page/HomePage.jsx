@@ -4,10 +4,12 @@ import Header from "../../components/Header";
 import axios from "axios";
 import { useEffect, useState } from "react";
 import ProductsGrid from "./ProductsGrid";
-function HomePage({ cart,loadCart}) {
+import { useSearchParams } from "react-router";
+function HomePage({ cart, loadCart }) {
   // Save the products data in an state
   const [products, setProducts] = useState([]);
-
+  const [searchParams] = useSearchParams();
+  const search = searchParams.get('search');
   // load all the products only once when the page loads --> put it inside useEffect.
   (useEffect(() => {
     async function getHomeData() {
@@ -18,12 +20,18 @@ function HomePage({ cart,loadCart}) {
       //   });
 
       // axios is a cleaner way to make requests to the backend.
-      const response = await axios.get("/api/products");
+      let response;
+      if (search){
+        response = await axios.get(`/api/products?search=${search}`);
+
+      }else{
+        response = await axios.get("/api/products");
+      }
       setProducts(response.data);
     }
     getHomeData();
   }),
-    []);
+    [search]);
   return (
     <>
       <link
