@@ -3,11 +3,11 @@ import checkmarkImg from "../../assets/images/icons/checkmark.png";
 import axios from 'axios';
 import { useState } from "react";
 function ProductsGrid({ products, loadCart }) {
-  const[quantity, setQuantity] = useState();
   return (
     <>
       <div className="products-grid">
         {products.map((product) => {
+          const[quantity, setQuantity] = useState();
           return (
             <div key={product.id} className="product-container">
               <div className="product-image-container">
