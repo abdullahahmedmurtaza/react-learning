@@ -5,12 +5,17 @@ import { useState } from "react";
 function Product({ product, loadCart }) {
     // hooks must be at the top level of every component
   const [quantity, setQuantity] = useState(1);
+  const [added, setAdded] = useState(false);
   const addToCart = async () => {
+            setAdded(true)
             axios.post("/api/cart-items", {
               productId: product.id,
               quantity,
             });
             await loadCart();
+            setTimeout(()=>{
+              setAdded(false);
+            }, 2000);
           }
 const selectQuantity = (event) => {
               // This is known as a controlled input.
@@ -61,7 +66,7 @@ const selectQuantity = (event) => {
 
         <div className="product-spacer"></div>
 
-        <div className="added-to-cart">
+        <div className="added-to-cart" style = {{opacity : added? 1 : 0}}>
           <img src={checkmarkImg} />
           Added
         </div>
