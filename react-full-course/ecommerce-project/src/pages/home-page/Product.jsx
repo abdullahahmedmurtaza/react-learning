@@ -63,7 +63,7 @@ function Product({ product, loadCart }) {
           onClick={async () => {
             axios.post("/api/cart-items", {
               productId: product.id,
-              quantity: 1,
+              quantity,
             });
             await loadCart();
           }}
