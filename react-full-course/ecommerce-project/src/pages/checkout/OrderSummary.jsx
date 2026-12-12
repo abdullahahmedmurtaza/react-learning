@@ -17,7 +17,7 @@ function OrderSummary({ deliveryOptions, cart, loadCart }) {
 
                 <div className="cart-item-details-grid">
                   {/* CART ITEM DETAILS */}
-                  <CartItemDetails cartItem={cartItem}/>
+                  <CartItemDetails cartItem={cartItem} loadCart={loadCart}/>
                   {/* DELIVERY OPTIONS */}
                   <DeliveryOptions
                     deliveryOptions={deliveryOptions}
