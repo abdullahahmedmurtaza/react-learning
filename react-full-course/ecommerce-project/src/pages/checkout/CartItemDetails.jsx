@@ -40,6 +40,13 @@ function CartItemDetails({ cartItem, loadCart }) {
               onChange={(event) => {
                 setTextboxQuantity(event.target.value);
               }}
+              onKeyDown={(event) => {
+                if (event.key === "Enter") updateCartItem();
+                else if (event.key === "Escape") {
+                  setTextboxQuantity(cartItem.quantity);
+                  setQuantityUpdate(false);
+                }
+              }}
             />
             <span
               className="quantity-label"
