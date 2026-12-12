@@ -3,8 +3,21 @@ import checkmarkImg from "../../assets/images/icons/checkmark.png";
 import axios from "axios";
 import { useState } from "react";
 function Product({ product, loadCart }) {
-    // hooks must be at the top level of every component
+  // hooks must be at the top level of every component
   const [quantity, setQuantity] = useState(1);
+  const addToCart = async () => {
+    axios.post("/api/cart-items", {
+      productId: product.id,
+      quantity,
+    });
+    await loadCart();
+  };
+  const selectQuantity = (event) => {
+    // This is known as a controlled input.
+    // Where we use React in the middle of getting the quantity and setting it as a state.
+    const quantitySelected = Number(event.target.value);
+    setQuantity(quantitySelected);
+  };
   return (
     <>
       <div className="product-container">
@@ -29,15 +42,7 @@ function Product({ product, loadCart }) {
         </div>
 
         <div className="product-quantity-container">
-          <select
-            value={quantity}
-            onChange={(event) => {
-              // This is known as a controlled input.
-              // Where we use React in the middle of getting the quantity and setting it as a state.
-              const quantitySelected = Number(event.target.value);
-              setQuantity(quantitySelected);
-            }}
-          >
+          <select value={quantity} onChange={selectQuantity}>
             <option value="1">1</option>
             <option value="2">2</option>
             <option value="3">3</option>
@@ -60,13 +65,7 @@ function Product({ product, loadCart }) {
 
         <button
           className="add-to-cart-button button-primary"
-          onClick={async () => {
-            axios.post("/api/cart-items", {
-              productId: product.id,
-              quantity,
-            });
-            await loadCart();
-          }}
+          onClick={addToCart}
         >
           Add to Cart
         </button>
