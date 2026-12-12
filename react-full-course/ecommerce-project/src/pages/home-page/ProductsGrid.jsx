@@ -1,7 +1,9 @@
 import { convertCurrency } from "../../convertCurrency";
 import checkmarkImg from "../../assets/images/icons/checkmark.png";
 import axios from 'axios';
+import { useState } from "react";
 function ProductsGrid({ products, loadCart }) {
+  const[quantity, setQuantity] = useState();
   return (
     <>
       <div className="products-grid">
@@ -29,7 +31,12 @@ function ProductsGrid({ products, loadCart }) {
               </div>
 
               <div className="product-quantity-container">
-                <select>
+                <select value={quantity} onChange={(event)=>{
+                  // This is known as a controlled input.
+                  // Where we use React in the middle of getting the quantity and setting it as a state.
+                  const quantitySelected = Number(event.target.value);
+                  setQuantity(quantitySelected);
+                }}>
                   <option value="1">1</option>
                   <option value="2">2</option>
                   <option value="3">3</option>
