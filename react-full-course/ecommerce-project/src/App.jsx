@@ -24,7 +24,7 @@ const loadCart = async () => {
     <>
       <Routes>
         <Route index element={<HomePage cart={cart} loadCart={loadCart} />} />
-        <Route path="/checkout" element={<CheckoutPage cart={cart} />} />
+        <Route path="/checkout" element={<CheckoutPage cart={cart} loadCart={loadCart} />} />
         <Route path="/orders" element={<OrdersPage cart={cart} />} />
         {/* int the url the thing starting with : --> URL parameters
       They are used to save information directly in the URL. */}

@@ -1,16 +1,28 @@
 import dayjs from "dayjs";
 import { convertCurrency } from "../../convertCurrency";
-function DeliveryOptions({ deliveryOptions, cartItem }) {
+import axios from "axios";
+function DeliveryOptions({ deliveryOptions, cartItem, loadCart }) {
   return (
     <>
       <div className="delivery-options">
         <div className="delivery-options-title">Choose a delivery option:</div>
         {deliveryOptions.map((deliveryOption) => {
+          const updateDeliveryOptions = async () => {
+            await axios.put(`/api/cart-items/${cartItem.productId}`,{
+              deliveryOptionId : deliveryOption.id
+            });
+            await loadCart();
+          };
           return (
-            <div key={deliveryOption.id} className="delivery-option">
+            <div
+              key={deliveryOption.id}
+              className="delivery-option"
+              onClick={updateDeliveryOptions}
+            >
               <input
                 type="radio"
-                defaultChecked={deliveryOption.id === cartItem.deliveryOptionId}
+                checked={deliveryOption.id === cartItem.deliveryOptionId}
+                onChange={()=>{}}
                 className="delivery-option-input"
                 name={`delivery-option-${cartItem.productId}`}
               />
