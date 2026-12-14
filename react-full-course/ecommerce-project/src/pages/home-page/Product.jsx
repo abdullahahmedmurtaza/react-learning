@@ -1,4 +1,4 @@
-import { convertCurrency } from "../../convertCurrency";
+import { convertCurrency } from "../../utils/convertCurrency";
 import checkmarkImg from "../../assets/images/icons/checkmark.png";
 import axios from "axios";
 import { useState } from "react";
@@ -27,7 +27,7 @@ const selectQuantity = (event) => {
     <>
       <div className="product-container">
         <div className="product-image-container">
-          <img className="product-image" src={product.image} />
+          <img className="product-image" src={product.image} data-testid="product-image"/>
         </div>
 
         <div className="product-name limit-text-to-2-lines">
@@ -38,8 +38,9 @@ const selectQuantity = (event) => {
           <img
             className="product-rating-stars"
             src={`images/ratings/rating-${product.rating.stars * 10}.png`}
+            data-testid="rating-stars"
           />
-          <div className="product-rating-count link-primary">87</div>
+          <div className="product-rating-count link-primary">{product.rating.count}</div>
         </div>
 
         <div className="product-price">
