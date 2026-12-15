@@ -10,6 +10,7 @@ vi.mock("axios");
 describe("Product component tests", () => {
   let product;
   let loadCart;
+  let user;
   beforeEach(() => {
     product = {
       id: "e43638ce-6aa0-4b85-b27f-e1d07eb678c6",
@@ -23,6 +24,7 @@ describe("Product component tests", () => {
       keywords: ["socks", "sports", "apparel"],
     };
     loadCart = vi.fn();
+    user = userEvent.setup();
   });
   it("displays the product details correctly", () => {
     render(<Product product={product} loadCart={loadCart} />);
@@ -44,7 +46,6 @@ describe("Product component tests", () => {
   it("adds a product to the cart", async () => {
     render(<Product product={product} loadCart={loadCart} />);
     // User Interaction Tests.
-    const user = userEvent.setup();
     const addToCartButton = screen.getByTestId("add-to-cart-button");
     await user.click(addToCartButton);
     expect(axios.post).toHaveBeenCalledWith("/api/cart-items", {
@@ -57,7 +58,6 @@ describe("Product component tests", () => {
     render(<Product product={product} loadCart={loadCart} />);
     const quantitySelector = screen.getByTestId("quantity-selector");
     expect(quantitySelector).toHaveValue("1");
-    const user = userEvent.setup();
     await user.selectOptions(quantitySelector, "3");
     const addToCartButton = screen.getByTestId("add-to-cart-button");
     await user.click(addToCartButton);
