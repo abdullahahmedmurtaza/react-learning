@@ -10,4 +10,7 @@ describe("convertCurrency Tests", () => {
   it("gives two decimal places", () => {
     expect(convertCurrency(1090)).toBe("$10.90");
   });
+  it("checks for zero", ()=>{
+    expect(convertCurrency(0)).toBe("$0.00");
+  })
 });
