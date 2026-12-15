@@ -25,7 +25,7 @@ const selectQuantity = (event) => {
             }
   return (
     <>
-      <div className="product-container">
+      <div className="product-container" data-testid="product-container">
         <div className="product-image-container">
           <img className="product-image" src={product.image} data-testid="product-image"/>
         </div>
