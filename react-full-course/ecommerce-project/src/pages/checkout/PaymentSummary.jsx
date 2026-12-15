@@ -1,4 +1,4 @@
-import { convertCurrency } from "../../convertCurrency";
+import { convertCurrency } from "../../utils/convertCurrency";
 import axios from "axios";
 import { useNavigate } from "react-router";
 function PaymentSummary({paymentSummary, loadCart}) {
@@ -14,14 +14,14 @@ function PaymentSummary({paymentSummary, loadCart}) {
       <div className="payment-summary">
         <div className="payment-summary-title">Payment Summary</div>
 
-        <div className="payment-summary-row">
-          <div>Items ({paymentSummary && paymentSummary.totalItems}):</div>
+        <div className="payment-summary-row" data-testid="payment-summary-row">
+          <div>Items : ({paymentSummary && paymentSummary.totalItems})</div>
           <div className="payment-summary-money">
             {convertCurrency(paymentSummary && paymentSummary.productCostCents)}
           </div>
         </div>
 
-        <div className="payment-summary-row">
+        <div className="payment-summary-row" data-testid="payment-summary-row">
           <div>Shipping &amp; handling:</div>
           <div className="payment-summary-money">
             {convertCurrency(
@@ -30,7 +30,7 @@ function PaymentSummary({paymentSummary, loadCart}) {
           </div>
         </div>
 
-        <div className="payment-summary-row subtotal-row">
+        <div className="payment-summary-row subtotal-row" data-testid="payment-summary-row">
           <div>Total before tax:</div>
           <div className="payment-summary-money">
             {convertCurrency(
@@ -39,14 +39,14 @@ function PaymentSummary({paymentSummary, loadCart}) {
           </div>
         </div>
 
-        <div className="payment-summary-row">
+        <div className="payment-summary-row" data-testid="payment-summary-row">
           <div>Estimated tax (10%):</div>
           <div className="payment-summary-money">
             {convertCurrency(paymentSummary && paymentSummary.taxCents)}
           </div>
         </div>
 
-        <div className="payment-summary-row total-row">
+        <div className="payment-summary-row total-row" data-testid="payment-summary-row">
           <div>Order total:</div>
           <div className="payment-summary-money">
             {convertCurrency(paymentSummary && paymentSummary.totalCostCents)}
