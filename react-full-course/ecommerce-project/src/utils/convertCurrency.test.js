@@ -10,7 +10,11 @@ describe("convertCurrency Tests", () => {
   it("gives two decimal places", () => {
     expect(convertCurrency(1090)).toBe("$10.90");
   });
-  it("checks for zero", ()=>{
+  it("formats zero", ()=>{
     expect(convertCurrency(0)).toBe("$0.00");
-  })
+  });
+  it("formats negative numbers", ()=>{
+    expect(convertCurrency(-999)).toBe("-$9.99");
+    expect(convertCurrency(-100)).toBe("-$1.00");
+  });
 });
